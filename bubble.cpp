@@ -16,15 +16,20 @@ void imprimir_vetor(int vetor[TAM]){
 }
 
 void bubble_sort(int vetor[TAM]) {
-    for (int x=0; x < TAM; x++) {
-        for (int y=x+1; y < TAM; y++) {
-            if (vetor[x] > vetor[y]) {
-                int aux = vetor[x];
-                vetor[x] = vetor[y];
-                vetor[y] = aux;
+    for (int x = 0; x < TAM; x++) {
+        bool swapped=false;
+
+        for (int y = 0; y < TAM - (1 + x); y++) {
+            if (vetor[y] > vetor[y + 1]) {
+                int aux = vetor[y];
+                vetor[y] = vetor[y + 1];
+                vetor[y + 1] = aux;
+                swapped=true;
                 imprimir_vetor(vetor);
             }
         }
+
+        if(!swapped) break;
     }
 }
 
